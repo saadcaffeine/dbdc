@@ -1,14 +1,14 @@
 ---
 title: Home
 nav_order: 1
-description: "DBDC is an open-source, 3D-printable refreshable braille display: one de Bruijn cam disc and one small DC motor per braille cell."
+description: "TunnyBraille is an open-source, 3D-printable refreshable braille display: one de Bruijn cam disc and one small DC motor per braille cell."
 permalink: /
 ---
 
-# DBDC Open-Source Refreshable Braille Display
+# TunnyBraille
 {: .fs-9 }
 
-One printed cam disc and one small motor per braille cell, instead of six piezo actuators. Open hardware, built for makerspaces and affordable for many more readers.
+An open-source refreshable braille display. One printed cam disc and one small motor per braille cell, instead of six piezo actuators. Open hardware, built for makerspaces and affordable for many more readers.
 {: .fs-6 .fw-300 }
 
 [How it works](how-it-works.md){: .btn .btn-primary .mr-2 } [Build guide](build-guide.md){: .btn .mr-2 } [Source on GitHub](https://github.com/saadcaffeine/dbdc){: .btn }

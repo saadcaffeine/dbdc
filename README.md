@@ -1,6 +1,6 @@
-# DBDC Open-Source Refreshable Braille Display
+# TunnyBraille
 
-**DBDC (de Bruijn Disc Cell)** is a low-cost, 3D-printable refreshable braille display. Each braille cell is driven by one printed cam disc and one small DC motor, instead of six piezo actuators.
+**TunnyBraille** is a low-cost, 3D-printable refreshable braille display. It uses the **DBDC (de Bruijn Disc Cell)** mechanism: each braille cell is driven by one printed cam disc and one small DC motor, instead of six piezo actuators.
 
 ![Rendered 3-cell DBDC prototype: three blue and red cam discs with toothed wheels between two grey end panels, a pin guide plate on top showing raised brass pins, and three small gearmotors hanging below](docs/assets/images/dbdc_assembly.png)
 

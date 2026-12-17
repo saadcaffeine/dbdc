@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: CC-BY-SA-4.0
-title: DBDC Braille Display
+title: TunnyBraille
 description: Open-source refreshable braille display built from 3D-printed de Bruijn cam discs and small DC motors.
 url: "https://saadcaffeine.github.io"
 baseurl: "/dbdc"
