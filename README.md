@@ -8,7 +8,7 @@
 
 - **Documentation site:** <https://saadcaffeine.github.io/dbdc/>
 - **Exploded-view poster:** [web page](https://saadcaffeine.github.io/dbdc/poster.html) · [PDF](docs/assets/poster/tunnybraille_poster.pdf) · [PNG](docs/assets/poster/tunnybraille_poster.png)
-- **Animation, displaying "hi":** [interactive](https://saadcaffeine.github.io/dbdc/demo/hi.html) · [video page](https://saadcaffeine.github.io/dbdc/animation.html) · [MP4](docs/assets/video/tunnybraille_hi.mp4)
+- **Animation, displaying "hi":** [interactive, type your own](https://saadcaffeine.github.io/dbdc/demo/hi.html) · [video page](https://saadcaffeine.github.io/dbdc/animation.html) · [MP4](docs/assets/video/tunnybraille_hi.mp4)
 - **Source:** <https://github.com/saadcaffeine/dbdc>
 
 ## Why
