@@ -37,6 +37,7 @@ An open-source refreshable braille display. One printed cam disc and one small m
 | [Why cost matters](why-cost-matters.md) | Prices, braille literacy and employment, and the case for open hardware |
 | [OSHWA certification](oshwa-certification.md) | How the project maps to the certification requirements, and what's left |
 | [Poster](poster.md) | Blueprint-style exploded-view poster, as a PDF and a PNG |
+| [Animation](animation.md) | 3D animation of the prototype displaying "hi", as a video and an interactive page |
 
 ## Licences
 

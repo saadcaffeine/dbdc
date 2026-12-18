@@ -8,6 +8,7 @@
 
 - **Documentation site:** <https://saadcaffeine.github.io/dbdc/>
 - **Exploded-view poster:** [web page](https://saadcaffeine.github.io/dbdc/poster.html) · [PDF](docs/assets/poster/tunnybraille_poster.pdf) · [PNG](docs/assets/poster/tunnybraille_poster.png)
+- **Animation, displaying "hi":** [interactive](https://saadcaffeine.github.io/dbdc/demo/hi.html) · [video page](https://saadcaffeine.github.io/dbdc/animation.html) · [MP4](docs/assets/video/tunnybraille_hi.mp4)
 - **Source:** <https://github.com/saadcaffeine/dbdc>
 
 ## Why
@@ -51,6 +52,7 @@ Cost figures are estimates from retail and marketplace prices, not quotes. See [
 hardware/
   cad/dbdc_3cell.scad        main OpenSCAD source (parametric, all parts)
   cad/tunny_explode.scad     exploded view used for the poster
+  cad/tunny_anim_parts.scad  part export for the "hi" animation
   cad/history/               earlier design iterations, kept for reference
   stl/                       print-ready STLs, each laid flat
   bom.csv                    bill of materials with datasheet links
