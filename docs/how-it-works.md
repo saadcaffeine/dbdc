@@ -9,6 +9,9 @@ nav_order: 2
 1. TOC
 {:toc}
 
+{: .note }
+> **See it move.** The [simulator](demo/hi.html) shows everything on this page working together: type up to three letters and watch the worms turn the discs, the pins ride the cams and the cells settle on the new pattern, at real speed.
+
 ## The problem with one actuator per dot
 
 A braille cell has six dots (or eight for computer braille). Conventional refreshable displays give every dot its own piezoelectric actuator, so a 40-cell display needs 240–320 precision actuators. Most of the cost is there.
@@ -109,7 +112,15 @@ The disc turns whichever way is shorter, so the worst case is 32 positions (half
 | 600 rpm | 10 | ~3.2 s |
 | 1000 rpm | ~17 | ~1.9 s |
 
-Any N20 from roughly 300 to 1000 rpm works. The torque needed is tiny, about 3 g·cm at the worm, so choose a speed you're comfortable stopping accurately. Every cell has its own motor, so a whole line refreshes in about the time of its slowest cell, provided the supply can run the motors together. While a disc turns, the pins pass through the patterns in between, so readers should lift their finger during a refresh.
+Any N20 from roughly 300 to 1000 rpm works. The torque needed is tiny, about 3 g·cm at the worm, so choose a speed you're comfortable stopping accurately. Every cell has its own motor, so a whole line refreshes in about the time of its slowest cell, provided the supply can run the motors together. While a disc turns, the pins pass through the patterns in between, so readers should lift their finger during a refresh. The [simulator](demo/hi.html) shows both: cells moving in parallel at 10 positions per second, and the dots rising and falling as the rims pass.
+
+### Scaling to a full line
+
+A longer display is the same cell repeated at 6.2 mm pitch. The worms alternate front and back, so the motors sit in two rows and the line gets longer without getting taller or deeper.
+
+![Concept render of a 40-cell TunnyBraille line, about 265 mm long, with forty cam discs on one axle, a long pin guide plate on top and forty worms and gearmotors in two rows below](assets/images/tunnybraille_40cell.png)
+
+This 40-cell concept is rendered from the same CAD with 40 cells. Two things change at that length: the frame needs intermediate supports, and the supply must handle many motors at once. An N20 draws roughly 0.1–0.3 A while running, so 40 together could draw 4–12 A; staggering their starts trades a little refresh time for a smaller supply.
 
 ## Homing
 
