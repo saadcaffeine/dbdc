@@ -7,6 +7,7 @@
 > **Status: v0.2 prototype design.** The 3-cell test unit is fully modelled, collision-checked and exported as print-ready files. It has **not yet been built or tested**. Pin return, an electronics schematic and firmware are still to come. See [Roadmap](#roadmap).
 
 - **Documentation site:** <https://saadcaffeine.github.io/dbdc/>
+- **Exploded-view poster:** [web page](https://saadcaffeine.github.io/dbdc/poster.html) · [PDF](docs/assets/poster/tunnybraille_poster.pdf) · [PNG](docs/assets/poster/tunnybraille_poster.png)
 - **Source:** <https://github.com/saadcaffeine/dbdc>
 
 ## Why
@@ -49,6 +50,7 @@ Cost figures are estimates from retail and marketplace prices, not quotes. See [
 ```
 hardware/
   cad/dbdc_3cell.scad        main OpenSCAD source (parametric, all parts)
+  cad/tunny_explode.scad     exploded view used for the poster
   cad/history/               earlier design iterations, kept for reference
   stl/                       print-ready STLs, each laid flat
   bom.csv                    bill of materials with datasheet links
