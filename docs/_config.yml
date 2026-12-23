@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: CC-BY-SA-4.0
 title: TunnyBraille
-description: Open-source refreshable braille display built from 3D-printed de Bruijn cam discs and small DC motors.
+description: TunnyBraille is a low-cost, open-source refreshable braille display. Each cell is one 3D-printed de Bruijn cam disc turned by a small DC motor, for a few dollars of parts per cell.
 url: "https://saadcaffeine.github.io"
 baseurl: "/dbdc"
 
@@ -9,6 +9,15 @@ remote_theme: just-the-docs/just-the-docs
 plugins:
   - jekyll-remote-theme
   - jekyll-seo-tag
+  - jekyll-sitemap
+
+# search engines: jekyll-seo-tag writes titles, descriptions, canonical URLs and
+# social cards; jekyll-sitemap writes /sitemap.xml (listed in robots.txt)
+lang: en
+author: Saad Chinoy
+image: /assets/images/tunnybraille_40cell.png
+twitter:
+  card: summary_large_image
 
 color_scheme: light
 search_enabled: true
@@ -17,7 +26,7 @@ back_to_top: true
 back_to_top_text: "Back to top"
 
 aux_links:
-  "DBDC on GitHub": "https://github.com/saadcaffeine/dbdc"
+  "TunnyBraille on GitHub": "https://github.com/saadcaffeine/dbdc"
 aux_links_new_tab: false
 
 gh_edit_link: true
