@@ -11,7 +11,7 @@ printed,dbdc_sensor_rail,1,0,Home hall switch rail with pedestals,print flat,har
 printed,dbdc_base,1,0,Base with motor end-cap channels and terminal reliefs,print flat; slides in last,hardware/stl/dbdc_base.stl,0.40,0.60,~19 g
 printed,dbdc_comb_front,1,0,Bearing comb for the front worms' journal pins,print flat,hardware/stl/dbdc_comb_front.stl,0.02,0.05,
 printed,dbdc_comb_back,1,0,Bearing comb for the back worm's journal pin,print flat,hardware/stl/dbdc_comb_back.stl,0.02,0.05,
-mechanical,N20 gearmotor (no encoder),3,1,"DC gearmotor, 3 mm D-shaft, 10x12 mm body","6 V, roughly 300-1000 rpm output (e.g. 30:1 or 50:1); ~27 mm long incl. tabs",https://www.pololu.com/category/60/micro-metal-gearmotors,1.50,4.00,Pololu micro metal gearmotors are the documented equivalent; generic N20s are cheaper
+mechanical,N20 gearmotor (no encoder),3,1,"DC gearmotor, 3 mm D-shaft, 10x12 mm body","12 V winding recommended with the 9 V A4988 supply (about 75 % of rated speed); 6 V works with EN PWM at most 65 %; roughly 300-1000 rpm output; ~27 mm long incl. tabs",https://www.pololu.com/category/60/micro-metal-gearmotors,1.50,4.00,Pololu micro metal gearmotors are the documented equivalent; generic N20s are cheaper
 mechanical,Neodymium magnet 2x1.5 mm,6,2,Index marker in each worm collar and home marker in each wheel,"2 mm dia x 1.5 mm; index radial in the collar, home axial in the wheel (flush with the collar, 0.15 mm proud of the flat face); same pole outward on each set",generic,0.03,0.10,one magnet part for both jobs since v0.3
 mechanical,Brass rod 1.5 mm,1,0,Braille pins (18 for 3 cells),"cut to 11.25 mm (outer rows) and 11.13 mm (middle row), round one end",generic,1.00,3.00,300 mm length makes ~25 pins
 mechanical,Steel rod 3 mm,1,0,Axle,cut to 29.1 mm,generic,0.50,1.50,
@@ -19,8 +19,11 @@ mechanical,Brass or steel rod 2 mm,1,0,Worm journal pins (3),cut to 9.5 mm; pres
 mechanical,M3 x 40 bolt + nut,4,0,Tie bolts clamping the panels,ISO 4762 or 7380,generic,0.10,0.20,
 mechanical,Pin return (to be designed),1,0,Light downward force on the pins,"open item: thin foam strip under a cover plate, or a light spring per pin",,0.00,1.00,see docs/build-guide.md
 electronics,Hall switch TO-92,6,2,Index and home switch per cell,"TI DRV5023 (LPG/TO-92), open-drain, 2.5-38 V; A3144-type also works",https://www.ti.com/product/DRV5023,0.10,0.60,branded face toward the magnet
-electronics,DRV8833 dual H-bridge module,2,0.5,Motor driver (one channel per cell),"2.7-10.8 V, 1.5 A RMS per channel",https://www.ti.com/product/DRV8833,1.00,3.00,
-electronics,ESP32 development board,1,0,Controller,ESP32-DevKitC or similar; interrupts or PCNT count the index pulses,https://www.espressif.com/en/products/socs/esp32,5.00,10.00,see suggested pinout in docs/build-guide.md
-electronics,Power supply 5-6 V 2 A,1,0,Motor supply,USB-C PD trigger or bench supply; plain N20s draw well under 0.5 A each,generic,3.00,8.00,
-electronics,Resistor 10 kΩ,6,2,Pull-ups for the hall switches,only if the ESP32 internal pull-ups are not used,generic,0.01,0.02,
+electronics,A4988 stepper driver carrier,2,0.5,Motor driver: two DC motors per board (one per coil),"StepStick/Pololu pinout; VMOT 8-35 V, VDD 3-5.5 V; MS1 high (half step), RST tied to SLP",https://www.pololu.com/product/1182,1.00,2.50,"used as two DC H-bridges, see docs/electronics.md; set Vref ~0.4 V with 0.1 ohm sense"
+electronics,ESP32-S3 development board,1,0,Controller,ESP32-S3-DevKitC-1 (WROOM-1 N8 or N8R2); PCNT counts the index pulses; native USB,https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/,6.00,12.00,see the GPIO map in docs/electronics.md
+electronics,Power supply 9-12 V 2 A,1,0,Motor supply (VMOT),wall adapter + DC jack or bench supply; the A4988 needs at least 8 V,generic,3.00,8.00,logic runs from the ESP32 board's USB
+electronics,Capacitor 100 uF 25 V electrolytic,2,0.5,VMOT bulk capacitor beside each A4988,"25 V or more, low ESR",generic,0.05,0.15,required: protects the A4988 from supply spikes
+electronics,Capacitor 100 nF ceramic,3,1,Across each N20's tabs,"50 V, X7R",generic,0.01,0.03,suppresses brush noise
+electronics,Resistor 10 kΩ,8,2,Pull-ups: six for the hall switches and one on each A4988 EN,EN pull-ups keep the motors off at boot,generic,0.01,0.02,
 electronics,Wire and connectors,1,0,Hook-up wire for motors (2 wires) and hall switches (3 wires),,generic,1.00,3.00,
+electronics,Tactile switch 6 mm,2,0,Pan left / pan right buttons,large caps that are easy to find by touch,generic,0.05,0.20,optional

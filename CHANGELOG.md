@@ -3,7 +3,16 @@
 All notable changes to the DBDC hardware, software and documentation.
 Versions follow `MAJOR.MINOR` for the hardware; each released version can be certified separately with OSHWA.
 
-## v0.3 (prototype, unreleased)
+## v0.4 (prototype, unreleased)
+
+- **Motor drivers: two A4988 stepper-driver boards** replace the two DRV8833 modules. Each A4988 runs two N20 motors, one per coil. Directions come from stepping its translator to one of 8 half-step states, EN switches the outputs and sets speed by PWM, and the chip's current limit protects stalled motors. See `docs/electronics.md`.
+- **Motor supply now 9–12 V** (the A4988 needs VMOT of at least 8 V); USB 5 V powers the logic only. A 12 V N20 is recommended; a 6 V N20 works with EN PWM at no more than about 65 %.
+- **Controller: ESP32-S3-DevKitC-1.** New GPIO map: STEP/DIR/EN on GPIO 4/5/6 and 7/15/16, driver reset on GPIO 8, index switches on GPIO 10–12 (PCNT), home switches on GPIO 13/14/21, pan buttons on GPIO 38/39.
+- **New: draft schematic** (`hardware/electronics/dbdc_esp32s3_schematic.py`) **and Fritzing-style breadboard wiring diagram** (`hardware/electronics/dbdc_breadboard.py`), both drawn as SVG, plus a new Electronics page on the docs site with the GPIO map, power, current-limit setting and a check for second-hand A4988 boards.
+- Each A4988 needs a 10 kΩ pull-up on EN (its internal pull-down would otherwise start the motors at boot), MS1 tied high, RST linked to SLP, VDD on 3.3 V and a 100 µF capacitor on VMOT. BOM updated to match.
+- `dbdc_panel_left` regenerated for the "DBDC v0.4" label. No other printed part changed.
+
+## v0.3 (prototype, superseded)
 
 - **One magnet part for both sensors.** The home magnet in each wheel is now the same 2 × 1.5 mm magnet as the worm's index magnet (it was 3 × 1 mm), so the BOM needs six of one magnet instead of three each of two.
 - The wheel itself is unchanged (1.2 mm thick, same gaps and teeth). A 0.15 mm collar on the wheel's inner (disc) side makes the snug 2.05 mm through-pocket 1.35 mm deep, so the magnet, pressed in from the flat face, ends flush with the collar and 0.15 mm proud of the flat face (`magnet_fit`, `magnet_collar`).

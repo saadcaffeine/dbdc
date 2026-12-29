@@ -40,11 +40,11 @@ The Open Source Hardware Definition requires, among other things, documentation 
 | Fabrication outputs | Done: print-ready STLs, laid flat | `hardware/stl/` |
 | Bill of materials | Done | `hardware/bom.csv` |
 | Assembly instructions | Done (draft) | [Build guide](build-guide.md) |
-| Third-party datasheets public | Done: N20-class gearmotor (Pololu micro metal gearmotor datasheet and drawings), DRV5023 hall switch (TI), DRV8833 (TI), ESP32 (Espressif) | `hardware/bom.csv` |
+| Third-party datasheets public | Done: N20-class gearmotor (Pololu micro metal gearmotor datasheet and drawings), DRV5023 hall switch (TI), A4988 (Allegro; Pololu carrier page), ESP32-S3 (Espressif) | `hardware/bom.csv` |
 | Necessary software open, or interfaces documented | Partly done: interfaces documented and tables generated; firmware still to write | [Build guide → Firmware interface](build-guide.md#firmware-interface) |
-| Electronics design files | To do: only a wiring table so far; a KiCad schematic is recommended | — |
+| Electronics design files | Partly done: draft schematic and breadboard wiring as Python scripts with SVG output; a KiCad schematic is recommended | `hardware/electronics/`, [Electronics](electronics.md) |
 | Built and tested version | To do | — |
-| Tagged release matching the certified version | To do: tag `v0.3` once built | — |
+| Tagged release matching the certified version | To do: tag `v0.4` once built | — |
 
 ## Recommended steps
 
@@ -52,7 +52,7 @@ The Open Source Hardware Definition requires, among other things, documentation 
 2. **Add the pin return** and a reading-surface cover.
 3. **Publish an electronics schematic** in KiCad (CERN-OHL-S), even if the prototype uses modules.
 4. **Publish basic firmware** under MIT: homing, index-pulse positioning and a serial protocol. Alternatively, keep the documented interface as the open reference.
-5. **Tag a release** (`v0.3`) whose files match the documentation exactly.
+5. **Tag a release** (`v0.4`) whose files match the documentation exactly.
 6. **Apply** at [certification.oshwa.org](https://certification.oshwa.org/). You'll need the project name, version, a description, the licences for hardware, software and documentation, and links to the repository and this site.
 7. **After approval**, add the UID to the README, the docs and the panel label (for example "OSHW SG000xxx", using the country code OSHWA assigns), following OSHWA's mark guidelines.
 8. **Renew yearly**, and register each new hardware version that will carry the mark.

@@ -3,7 +3,7 @@ title: Build guide
 nav_order: 3
 ---
 
-# Build guide: 3-cell prototype v0.3
+# Build guide: 3-cell prototype v0.4
 {: .no_toc }
 
 {: .warning }
@@ -42,17 +42,19 @@ About 135 g of PLA or PETG in total. No part needs supports.
 
 | Item | Qty | Notes |
 |---|---|---|
-| N20 gearmotor, **no encoder**, 3 mm D-shaft | 3 | 10 × 12 mm body; any ratio giving roughly 300–1000 rpm at 6 V |
+| N20 gearmotor, **no encoder**, 3 mm D-shaft | 3 | 10 × 12 mm body; any ratio giving roughly 300–1000 rpm. A 12 V winding suits the 9 V motor supply |
 | Hall switch, TO-92 (e.g. TI DRV5023, LPG package) | 6 | Two per cell: index and home. Open-drain, 2.5–38 V |
 | Neodymium magnet, 2 mm × 1.5 mm | 6 | Three index magnets in the worm collars, three home magnets in the wheels |
 | Brass rod, 1.5 mm | 300 mm | 18 braille pins |
 | Brass or steel rod, 2 mm | 30 mm | Three worm journal pins, 9.5 mm each |
 | Steel rod, 3 mm | 30 mm | Axle, cut to 29.1 mm |
 | M3 × 40 bolt and nut | 4 | Tie bolts |
-| ESP32 development board | 1 | Controller |
-| DRV8833 dual H-bridge module | 2 | One channel per cell |
-| 5–6 V, 1–2 A supply | 1 | Motor power |
-| 10 kΩ resistors | 6 | Pull-ups for the hall switches, if your board's pins have none |
+| ESP32-S3-DevKitC-1 | 1 | Controller |
+| A4988 stepper-driver board (StepStick pinout) | 2 | Each runs two motors, one per coil |
+| 9–12 V, 2 A supply | 1 | Motor power (the A4988 needs at least 8 V) |
+| 100 µF, 25 V electrolytic capacitor | 2 | One across VMOT and GND beside each A4988 |
+| 100 nF ceramic capacitor | 3 | One across each motor's tabs |
+| 10 kΩ resistors | 8 | Six hall-switch pull-ups, and one pull-up on each A4988 EN |
 
 ## Prepare the parts
 
@@ -86,19 +88,19 @@ The order matters. The motors go in from below, through the rails, and the base 
 
 ## Electronics and wiring
 
-There is no custom board yet. The suggested prototype uses an **ESP32 development board** and **two DRV8833 dual H-bridge modules**. The pin assignment below is a suggestion only and has not been tested.
+There is no custom board yet. The prototype uses an **ESP32-S3-DevKitC-1** and **two A4988 stepper-driver boards**, each running two N20 motors (one per coil), on a breadboard. The [Electronics](electronics.md) page has the schematic, the breadboard wiring diagram, the GPIO map, the power and current-limit settings, and how to control DC motors through an A4988. None of it has been tested yet.
 
 | Signal | Cell 1 | Cell 2 | Cell 3 |
 |---|---|---|---|
-| Motor driver | DRV8833 #1, channel A | DRV8833 #1, channel B | DRV8833 #2, channel A |
-| Driver inputs (IN1, IN2) | GPIO 25, 26 | GPIO 27, 14 | GPIO 32, 33 |
-| Index switch | GPIO 16 | GPIO 17 | GPIO 18 |
-| Home switch | GPIO 19 | GPIO 21 | GPIO 22 |
+| Motor driver | A4988 #1, coil 1 (1A/1B) | A4988 #1, coil 2 (2A/2B) | A4988 #2, coil 1 (1A/1B) |
+| Driver control (STEP, DIR, EN) | GPIO 4, 5, 6 | shared with cell 1 | GPIO 7, 15, 16 |
+| Index switch | GPIO 10 | GPIO 11 | GPIO 12 |
+| Home switch | GPIO 13 | GPIO 14 | GPIO 21 |
 
-- **DRV8833 sleep (nSLEEP)** on both modules: GPIO 4 (high = enabled).
-- **Motor supply (VM):** 5–6 V. **Hall switches:** 3.3 V from the ESP32 board.
-- The DRV5023 output is open-drain and pulls low near a south pole. Enable the ESP32's internal pull-ups on these pins, or fit 10 kΩ pull-ups to 3.3 V.
-- Read the index switches with interrupts or the **PCNT** pulse-counter peripheral, so no pulse is missed while other cells move.
+- **Driver reset** (RST linked to SLP on each board): GPIO 8, high = run.
+- **Motor supply (VMOT):** 9–12 V, at least 8 V. **Logic, hall switches and driver VDD:** 3.3 V from the ESP32 board.
+- The DRV5023 output is open-drain and pulls low near a south pole. Fit 10 kΩ pull-ups to 3.3 V, or enable the ESP32's internal pull-ups.
+- Read the index switches with the **PCNT** pulse-counter peripheral, so no pulse is missed while other cells move.
 
 ### Firmware interface
 
@@ -107,9 +109,9 @@ Firmware has not been written yet. Any firmware needs to:
 1. **Home** each cell (see [How it works → Homing](how-it-works.md#homing)).
 2. **Convert** the text to braille dot masks, for example with [liblouis](https://liblouis.io/) on the host, and each mask to a disc position with `DBDC_POSITION_OF[]` from [`software/generated/dbdc_positions.h`](https://github.com/saadcaffeine/dbdc/blob/main/software/generated/dbdc_positions.h).
 3. **Move** each disc by the shortest signed distance, counting **one index pulse per position**.
-4. **Brake** (both H-bridge inputs high) as the target pulse arrives. The flat top of the cam gives about ±72° of worm rotation of tolerance.
+4. **Stop** each motor as its target pulse arrives: step its driver to a state where that coil is at 0, or set EN high if both motors on the board are done. The motor coasts briefly; the flat top of the cam gives about ±72° of worm rotation of tolerance. See [Electronics → Driving DC motors with an A4988](electronics.md#driving-dc-motors-with-an-a4988).
 5. **Re-home** if an expected index pulse doesn't arrive within a timeout (a stall or a missed pulse).
-6. **Disable the drivers** once all cells have arrived (the worms hold position).
+6. **Disable the drivers** (EN high) once all cells have arrived (the worms hold position).
 
 ## First tests
 

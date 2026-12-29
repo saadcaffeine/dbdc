@@ -16,7 +16,7 @@ An open-source refreshable braille display. One printed cam disc and one small m
 ![Rendered 3-cell DBDC prototype: three cam discs with toothed wheels between two end panels, a pin guide plate on top with raised brass pins, and three small gearmotors below](assets/images/dbdc_assembly.png)
 
 {: .warning }
-> **v0.3 is a prototype design.** It has been modelled and collision-checked, and the print files are ready, but no unit has been built or tested yet. Pin return, electronics and firmware are still to come. Builders and testers are very welcome.
+> **v0.4 is a prototype design.** It has been modelled and collision-checked, the print files are ready, and there is a draft [schematic and wiring diagram](electronics.md), but no unit has been built or tested yet. Pin return, a KiCad board and firmware are still to come. Builders and testers are very welcome.
 
 ## The idea in four sentences
 

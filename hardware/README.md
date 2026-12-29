@@ -13,6 +13,8 @@ SPDX-License-Identifier: CERN-OHL-S-2.0. See [`../LICENSE.md`](../LICENSE.md).
 | `cad/history/04_single_disc_n20_encoder.scad` | v0.1: one disc per cell, 120-tooth wheel, N20 gearmotors with encoders |
 | `stl/dbdc_*.stl` | Print-ready parts, each laid flat on the bed |
 | `bom.csv` | Bill of materials with quantities, datasheet links and estimated prices |
+| `electronics/dbdc_esp32s3_schematic.py` | Draft schematic (ESP32-S3, two A4988 boards, hall switches); writes `dbdc_esp32s3_schematic.svg` with [schemdraw](https://schemdraw.readthedocs.io/) |
+| `electronics/dbdc_breadboard.py` | Fritzing-style breadboard wiring diagram for the 3-cell demo; writes `dbdc_breadboard.svg` |
 
 ## Export
 
