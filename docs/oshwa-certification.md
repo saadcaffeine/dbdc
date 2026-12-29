@@ -44,7 +44,7 @@ The Open Source Hardware Definition requires, among other things, documentation 
 | Necessary software open, or interfaces documented | Partly done: interfaces documented and tables generated; firmware still to write | [Build guide → Firmware interface](build-guide.md#firmware-interface) |
 | Electronics design files | To do: only a wiring table so far; a KiCad schematic is recommended | — |
 | Built and tested version | To do | — |
-| Tagged release matching the certified version | To do: tag `v0.2` once built | — |
+| Tagged release matching the certified version | To do: tag `v0.3` once built | — |
 
 ## Recommended steps
 
@@ -52,7 +52,7 @@ The Open Source Hardware Definition requires, among other things, documentation 
 2. **Add the pin return** and a reading-surface cover.
 3. **Publish an electronics schematic** in KiCad (CERN-OHL-S), even if the prototype uses modules.
 4. **Publish basic firmware** under MIT: homing, index-pulse positioning and a serial protocol. Alternatively, keep the documented interface as the open reference.
-5. **Tag a release** (`v0.2`) whose files match the documentation exactly.
+5. **Tag a release** (`v0.3`) whose files match the documentation exactly.
 6. **Apply** at [certification.oshwa.org](https://certification.oshwa.org/). You'll need the project name, version, a description, the licences for hardware, software and documentation, and links to the repository and this site.
 7. **After approval**, add the UID to the README, the docs and the panel label (for example "OSHW SG000xxx", using the country code OSHWA assigns), following OSHWA's mark guidelines.
 8. **Renew yearly**, and register each new hardware version that will carry the mark.

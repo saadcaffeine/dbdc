@@ -1,5 +1,5 @@
 // =====================================================================
-//  DBDC Open-Source Refreshable Braille Display -- 3-cell prototype v0.2
+//  DBDC Open-Source Refreshable Braille Display -- 3-cell prototype v0.3
 //  DBDC = de Bruijn Disc Cell: one cam disc per braille cell, encoded with
 //  the de Bruijn sequence B(4,3), turned by a worm and a plain N20 DC gearmotor
 //  (no encoder needed).
@@ -39,7 +39,10 @@
 //  both at axle height with the motor hanging straight down. The worm is
 //  self-locking, so the motor is unpowered between moves.
 //
-//  Homing: a 3 x 1 mm magnet in each worm wheel passes a second hall switch
+//  Homing: a 2 x 1.5 mm magnet (the same part as the worm index magnet) sits in a
+//  snug through-pocket in the 1.2 mm worm wheel, lengthened by a 0.15 mm collar on
+//  the wheel's inner (disc) side. Pressed in from the flat (bed) side, it ends flush
+//  with the collar and 0.15 mm proud of the flat face. It passes a second hall switch
 //  standing on a pedestal beside the wheel rim at the bottom. The home switch
 //  stays active over a few positions; position 0 is the middle index pulse
 //  of those seen while it is active.
@@ -132,9 +135,16 @@ worm_angles = [270, 90];   // front, back (axle height)
 worm_dirs   = [-1, 1];     // both point the motor straight down
 
 /* [Homing] */
-magnet_d = 3.0;
-magnet_t = 1.0;
-magnet_r = 26.9;      // home magnet radius in the wheel web (edge 0.4 below the tooth root)
+// v0.3: home magnet = the index magnet part (2 x 1.5 mm; was 3 x 1 mm). Wheel unchanged
+// (1.2 mm); a collar on the inner face makes the pocket gear_t + magnet_collar deep, so the
+// magnet is flush with the collar and stands magnet_proud above the flat (bed-side) face
+magnet_d = idx_mag_d;
+magnet_t = idx_mag_t;
+magnet_r = 26.9;      // home magnet radius in the wheel (edge 0.9 below the tooth root)
+magnet_fit = 0.05;    // pocket diameter = magnet_d + magnet_fit: snug press fit (tune per printer)
+magnet_collar = 0.15; // collar height on the inner (disc-side) face of the wheel
+collar_wall   = 0.5;  // collar wall around the pocket
+magnet_proud = magnet_t - gear_t - magnet_collar;   // above the flat face (0.15)
 // TO-92 hall switches (e.g. TI DRV5023 in the LPG package), stood on edge
 hall_w = 4.1;  hall_h = 3.0;  hall_t = 1.52;
 hall_gap = 0.5;       // branded face -> wheel face
@@ -164,7 +174,7 @@ bolt_d    = 3.4;      // M3 clearance
 axle_hole_depth = 3.0;
 disc_boss_r = 4;      // spacer boss on each disc's left face
 // label debossed into the left panel's outer face (CERN-OHL-S source location)
-label_lines = ["DBDC v0.2", "CERN-OHL-S-2.0", "github.com/saadcaffeine/dbdc"];
+label_lines = ["DBDC v0.3", "CERN-OHL-S-2.0", "github.com/saadcaffeine/dbdc"];
 label_font  = "Liberation Sans:style=Bold";
 label_depth = 0.6;
 
@@ -318,11 +328,15 @@ module disc() {
             translate([gear_x0, 0, 0]) rotate([90, 0, 90])
                 linear_extrude(gear_t, twist = gear_skew, slices = 2)
                     spur_2d(gear_teeth, gm);
+            // collar around the home magnet pocket, inner (disc-side) face only
+            translate([gear_x0 - magnet_collar, 0, -magnet_r]) rotate([0, 90, 0])
+                cylinder(r = (magnet_d + magnet_fit)/2 + collar_wall, h = magnet_collar + 0.01, $fn = 32);
         }
         rotate([0, 90, 0]) cylinder(d = bore_d, h = 30, center = true);
-        // home magnet pocket at disc-frame angle 180 (bottom at position 0)
-        translate([gear_x0 - 0.1, 0, -magnet_r]) rotate([0, 90, 0])
-            cylinder(d = magnet_d + 0.15, h = gear_t + 0.2, $fn = 20);
+        // home magnet pocket at disc-frame angle 180 (bottom at position 0): snug through-hole
+        // in wheel + collar; magnet flush with the collar, magnet_proud above the flat face
+        translate([gear_x0 - magnet_collar - 0.1, 0, -magnet_r]) rotate([0, 90, 0])
+            cylinder(d = magnet_d + magnet_fit, h = magnet_collar + gear_t + 0.2, $fn = 32);
         // lightening holes in the cam body (keep a solid rim)
         for (a = [0 : 60 : 300]) rotate([a, 0, 0]) translate([0, 0, 16])
             rotate([0, 90, 0]) cylinder(d = 9, h = 30, center = true);
@@ -457,6 +471,11 @@ echo(str("Frame: inner span ", x_in_r - x_in_l, " mm, cross parts ", plen,
 echo(str("Axle: 3 mm rod, ", x_in_r - x_in_l + 2*axle_hole_depth - 0.4, " mm long"));
 echo(str("Index hall: branded face ", idx_face_y - centre_d - collar_r, " mm from the collar; ",
          "home hall: centre ", -home_top + hall_h/2 - magnet_r, " mm below the home magnet centre"));
+echo(str("Home magnet: ", magnet_d, " x ", magnet_t, " mm, flush with a ", magnet_collar, " mm collar, ",
+         magnet_proud, " mm proud of the flat face; clear of the pins by ",
+         gear_x0 - magnet_collar - (dot_pitch/2 + pin_d/2), " mm (this cell) and ",
+         (cell_pitch - dot_pitch/2 - pin_d/2) - (gear_x0 + gear_t + magnet_proud), " mm (next cell); hall face gap ",
+         hall_gap - magnet_proud, " mm"));
 echo(str("Rails: wheel clearance at the inner top edge = ",
          sqrt(rail_y_in*rail_y_in + gbox_top*gbox_top) - tip_r, " mm"));
 
@@ -637,7 +656,7 @@ module hall_sensors() {
 }
 module magnets() {
     for (c = [0:last]) translate([cell_x(c), 0, 0]) rotate([cell_k(c) * step_ang, 0, 0])
-        color("SlateGray") translate([gear_x0, 0, -magnet_r]) rotate([0, 90, 0])
+        color("SlateGray") translate([gear_x0 - magnet_collar, 0, -magnet_r]) rotate([0, 90, 0])
             cylinder(d = magnet_d, h = magnet_t, $fn = 20);
 }
 module bolts() {

@@ -3,7 +3,14 @@
 All notable changes to the DBDC hardware, software and documentation.
 Versions follow `MAJOR.MINOR` for the hardware; each released version can be certified separately with OSHWA.
 
-## v0.2 (prototype, unreleased)
+## v0.3 (prototype, unreleased)
+
+- **One magnet part for both sensors.** The home magnet in each wheel is now the same 2 × 1.5 mm magnet as the worm's index magnet (it was 3 × 1 mm), so the BOM needs six of one magnet instead of three each of two.
+- The wheel itself is unchanged (1.2 mm thick, same gaps and teeth). A 0.15 mm collar on the wheel's inner (disc) side makes the snug 2.05 mm through-pocket 1.35 mm deep, so the magnet, pressed in from the flat face, ends flush with the collar and 0.15 mm proud of the flat face (`magnet_fit`, `magnet_collar`).
+- Clearances, checked by sweeping the magnet and collar through a full turn: 0.35 mm to the pins of this cell and the next, 0.30 mm to the next disc, 0.35 mm to the home hall switch (was 0.5 mm, so the switch sees a stronger field), and no contact with the worm, rails, combs, sensor rail or guide plate with a 0.25 mm margin.
+- Changed print files: `dbdc_disc` (magnet pocket and collar) and `dbdc_panel_left` (label now reads "DBDC v0.3"). All other parts are unchanged from v0.2.
+
+## v0.2 (prototype, superseded)
 
 - **No encoder needed.** The worm wheel now has 64 teeth (module 0.94), one per position, so one turn of the worm moves the disc exactly one position.
 - **Index sensing:** a 2 × 1.5 mm magnet in a collar on each worm sleeve passes a hall switch held in a tower on the motor rail, giving one pulse per position, centred on the cam's flat top. The front and back worms differ only in the angle of the magnet hole.
