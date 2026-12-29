@@ -1,5 +1,5 @@
 // =====================================================================
-//  DBDC Open-Source Refreshable Braille Display -- 3-cell prototype v0.3
+//  DBDC Open-Source Refreshable Braille Display -- 3-cell prototype v0.4
 //  DBDC = de Bruijn Disc Cell: one cam disc per braille cell, encoded with
 //  the de Bruijn sequence B(4,3), turned by a worm and a plain N20 DC gearmotor
 //  (no encoder needed).
@@ -174,7 +174,7 @@ bolt_d    = 3.4;      // M3 clearance
 axle_hole_depth = 3.0;
 disc_boss_r = 4;      // spacer boss on each disc's left face
 // label debossed into the left panel's outer face (CERN-OHL-S source location)
-label_lines = ["DBDC v0.3", "CERN-OHL-S-2.0", "github.com/saadcaffeine/dbdc"];
+label_lines = ["DBDC v0.4", "CERN-OHL-S-2.0", "github.com/saadcaffeine/dbdc"];
 label_font  = "Liberation Sans:style=Bold";
 label_depth = 0.6;
 

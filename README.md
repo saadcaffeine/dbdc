@@ -4,7 +4,7 @@
 
 ![Rendered 3-cell DBDC prototype: three blue and red cam discs with toothed wheels between two grey end panels, a pin guide plate on top showing raised brass pins, and three small gearmotors hanging below](docs/assets/images/dbdc_assembly.png)
 
-> **Status: v0.3 prototype design.** The 3-cell test unit is fully modelled, collision-checked and exported as print-ready files. It has **not yet been built or tested**. Pin return, an electronics schematic and firmware are still to come. See [Roadmap](#roadmap).
+> **Status: v0.4 prototype design.** The 3-cell test unit is fully modelled, collision-checked and exported as print-ready files, with a draft schematic and breadboard wiring for an ESP32-S3 and two A4988 driver boards. It has **not yet been built or tested**. Pin return, a KiCad board and firmware are still to come. See [Roadmap](#roadmap).
 
 - **Documentation site:** <https://saadcaffeine.github.io/dbdc/>
 - **Exploded-view poster:** [web page](https://saadcaffeine.github.io/dbdc/poster.html) · [PDF](docs/assets/poster/tunnybraille_poster.pdf) · [PNG](docs/assets/poster/tunnybraille_poster.png)
@@ -29,7 +29,7 @@ DBDC aims for a display that a makerspace can build from printed parts and commo
 
 Full explanation: [How it works](docs/how-it-works.md).
 
-## Key numbers (v0.3)
+## Key numbers (v0.4)
 
 | | |
 |---|---|
@@ -55,6 +55,7 @@ hardware/
   cad/tunny_anim_parts.scad  part export for the "hi" animation
   cad/history/               earlier design iterations, kept for reference
   stl/                       print-ready STLs, each laid flat
+  electronics/               schematic and breadboard-wiring scripts (Python, schemdraw)
   bom.csv                    bill of materials with datasheet links
 software/
   dbdc_table.py              generates pattern -> position tables, checks the CAD
@@ -87,7 +88,8 @@ DBDC builds on a long line of work on low-cost braille: NIST's rotating-wheel di
 
 - [ ] Pin return (foam strip or light springs) and a reading-surface cover
 - [ ] Build and test the 3-cell prototype; measure refresh time, noise and dot height
-- [ ] Electronics schematic (KiCad) for an ESP32 + DRV8833 controller board
+- [x] Draft schematic and breadboard wiring for an ESP32-S3 + A4988 controller ([Electronics](docs/electronics.md))
+- [ ] KiCad schematic and controller board
 - [ ] Open firmware: homing, index-pulse positioning, USB/serial and BRLTTY driver
 - [ ] Tagged v0.1 release and OSHWA certification ([checklist](docs/oshwa-certification.md))
 - [ ] 20-cell line with a shared base and a single controller board
