@@ -13,7 +13,7 @@ module wormlocal(sl) {
     translate([0, 0, -worm_len/2 - journal_out]) cylinder(d = journal_d, h = journal_in + journal_out, $fn = 20);
     translate([0, 0, motor_start - shaft_len]) linear_extrude(shaft_len) d_shape(shaft_d, shaft_flat);
 }
-module disclocal() { disc(); translate([gear_x0, 0, -magnet_r]) rotate([0, 90, 0]) cylinder(d = magnet_d, h = magnet_t, $fn = 20); }
+module disclocal() { disc(); translate([gear_x0 - magnet_collar, 0, -magnet_r]) rotate([0, 90, 0]) cylinder(d = magnet_d, h = magnet_t, $fn = 20); }
 if (sel == "panel_left") panel_left();
 if (sel == "panel_right") panel_right();
 if (sel == "guide_plate") guide_plate();

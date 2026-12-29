@@ -4,7 +4,7 @@
 
 ![Rendered 3-cell DBDC prototype: three blue and red cam discs with toothed wheels between two grey end panels, a pin guide plate on top showing raised brass pins, and three small gearmotors hanging below](docs/assets/images/dbdc_assembly.png)
 
-> **Status: v0.2 prototype design.** The 3-cell test unit is fully modelled, collision-checked and exported as print-ready files. It has **not yet been built or tested**. Pin return, an electronics schematic and firmware are still to come. See [Roadmap](#roadmap).
+> **Status: v0.3 prototype design.** The 3-cell test unit is fully modelled, collision-checked and exported as print-ready files. It has **not yet been built or tested**. Pin return, an electronics schematic and firmware are still to come. See [Roadmap](#roadmap).
 
 - **Documentation site:** <https://saadcaffeine.github.io/dbdc/>
 - **Exploded-view poster:** [web page](https://saadcaffeine.github.io/dbdc/poster.html) · [PDF](docs/assets/poster/tunnybraille_poster.pdf) · [PNG](docs/assets/poster/tunnybraille_poster.png)
@@ -29,7 +29,7 @@ DBDC aims for a display that a makerspace can build from printed parts and commo
 
 Full explanation: [How it works](docs/how-it-works.md).
 
-## Key numbers (v0.1)
+## Key numbers (v0.3)
 
 | | |
 |---|---|

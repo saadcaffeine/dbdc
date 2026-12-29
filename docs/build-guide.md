@@ -3,7 +3,7 @@ title: Build guide
 nav_order: 3
 ---
 
-# Build guide: 3-cell prototype v0.2
+# Build guide: 3-cell prototype v0.3
 {: .no_toc }
 
 {: .warning }
@@ -44,8 +44,7 @@ About 135 g of PLA or PETG in total. No part needs supports.
 |---|---|---|
 | N20 gearmotor, **no encoder**, 3 mm D-shaft | 3 | 10 × 12 mm body; any ratio giving roughly 300–1000 rpm at 6 V |
 | Hall switch, TO-92 (e.g. TI DRV5023, LPG package) | 6 | Two per cell: index and home. Open-drain, 2.5–38 V |
-| Neodymium magnet, 2 mm × 1.5 mm | 3 | Index magnets, in the worm collars |
-| Neodymium magnet, 3 mm × 1 mm | 3 | Home magnets, in the wheels |
+| Neodymium magnet, 2 mm × 1.5 mm | 6 | Three index magnets in the worm collars, three home magnets in the wheels |
 | Brass rod, 1.5 mm | 300 mm | 18 braille pins |
 | Brass or steel rod, 2 mm | 30 mm | Three worm journal pins, 9.5 mm each |
 | Steel rod, 3 mm | 30 mm | Axle, cut to 29.1 mm |
@@ -58,7 +57,7 @@ About 135 g of PLA or PETG in total. No part needs supports.
 ## Prepare the parts
 
 1. **Pins.** Cut twelve pins to **11.25 mm** (front and back rows) and six to **11.13 mm** (middle row). Round and polish one end of each, which rides on the cam. A drill and fine sandpaper work well.
-2. **Home magnets.** Press a 3 × 1 mm magnet into the round pocket near the rim of each wheel. Fit them all with the **same pole facing out of the wheel face** (south for a DRV5023 facing it), then glue them with a drop of CA.
+2. **Home magnets.** Press a 2 × 1.5 mm magnet into the round pocket near the rim of each wheel, **from the flat (toothed) face**. The pocket runs through the 1.2 mm wheel and a 0.15 mm collar on the inner side, so the magnet ends flush with the collar and stands **0.15 mm proud of the flat face**; check with the depth rod of a caliper. Don't push it flush with the flat face: it would then stand 0.3 mm into the gap on the inner side, where it clears the pins by only 0.2 mm. Fit them all with the **same pole facing out of the flat face** (south for a DRV5023 facing it), then glue them with a drop of CA. If the fit is too tight or loose, adjust `magnet_fit` in the CAD (default 0.05 mm).
 3. **Index magnets.** Press a 2 × 1.5 mm magnet into the radial hole in each worm's collar, with the **same pole facing outward** on all three, flush with the collar surface. Glue them.
 4. **Worms.** Cut three **9.5 mm** lengths of 2 mm rod and press one into the hole in the free end of each worm, leaving **4.5 mm** standing out. Then push each worm onto a motor's D-shaft: the **front** worms onto two motors, the **back** worm onto the third. It should be tight. If it's loose, add a drop of CA.
 5. **Solder leads** to each motor's two tabs, and to each hall switch's three legs, before assembly.
